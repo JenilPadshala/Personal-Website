@@ -1,18 +1,49 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/Hero.astro";
-import Experience from "../components/Experience.astro";
-import Projects from "../components/Projects.astro";
-import Skills from "../components/Skills.astro";
-import Education from "../components/Education.astro";
-import Contact from "../components/Contact.astro";
+import "../styles/global.css";
+import ThemeInit from "../components/ThemeInit.astro";
 ---
-
-<BaseLayout>
-  <Hero />
-  <Experience />
-  <Projects />
-  <Skills />
-  <Education />
-  <Contact />
-</BaseLayout>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141414"><meta name="description" content="Jenil’s personal corner of the internet. Roadmaps, notes, and things worth keeping.">
+<title>The Vault — Jenil Padshala</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<ThemeInit />
+<script src="../scripts/app.js"></script>
+</head>
+<body>
+<section id="gate" class="gate">
+  <div class="gate-story">
+    <a class="brand" href="./"><span class="brand-mark">j<span>.</span></span><span>the vault<span class="brand-sub">JENIL’S PERSONAL SPACE</span></span></a>
+    <div class="story-main"><span class="eyebrow">A LITTLE CORNER OF THE INTERNET</span><h1>Good things.<br>Kept close.</h1><p>Ideas in progress. Paths to follow.<br>And everything worth coming back to.</p>
+    <div class="vault-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-note note-back"><span>NOTES & IDEAS</span><i></i><i></i><i></i></div><div class="art-note note-front"><span>THE NEXT CHAPTER</span><b>Keep<br>building.</b><div class="art-progress"><i></i></div><small>ONE STEP AT A TIME</small></div><div class="art-seal">✳</div></div></div>
+    <div class="gate-footer"><span>Curated by Jenil. Built for the long run.</span><span>EST. 2026</span></div>
+  </div>
+  <div class="gate-entry"><button class="theme-toggle gate-theme" type="button" aria-label="Toggle dark mode"><span class="theme-symbol"></span><span class="theme-label">Dark mode</span></button><span class="entry-top">PERSONAL VAULT <span class="tiny-line"></span> 01</span><div class="entry-inner"><div class="entry-icon" data-icon="lock"></div><span class="eyebrow muted">YOU’RE AT THE RIGHT PLACE</span><h2>Welcome.<br>Are you <em>Jenil Padshala?</em></h2><p>A familiar face needs a familiar phrase.<br>Enter the secret to make yourself at home.</p><form id="unlock-form"><label for="password">The secret phrase</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="You know the one…" required><button id="toggle-password" type="button" class="icon-button" aria-label="Show password" data-icon="eye"></button></div><div class="hint-row"><button id="hint-button" type="button">Need a little hint?</button><span id="hint" hidden></span></div><p id="login-error" class="form-error" role="alert"></p><button class="button primary unlock-button" type="submit"><span data-icon="unlock"></span>Enter my vault</button></form><div class="entry-note"><span data-icon="sparkles"></span>Just a little ritual. Not a high-security vault.</div></div><div class="entry-bottom">A home for your thoughts, one file at a time.</div></div>
+</section>
+<div id="app" class="app" hidden>
+  <aside class="sidebar"><a class="brand" href="./"><span class="brand-mark">j<span>.</span></span><span>the vault<span class="brand-sub">YOUR PERSONAL SPACE</span></span></a><div class="sidebar-label">WORKSPACE</div><nav aria-label="Library navigation"><button class="nav-item active" data-filter="all"><span data-icon="grid"></span>All files<span id="nav-count" class="nav-count">0</span></button><button class="nav-item" data-filter="starred"><span data-icon="star"></span>Starred</button><div class="sidebar-label collections-label">COLLECTIONS</div><button class="nav-item" data-filter="roadmaps"><span data-icon="map"></span>Roadmaps</button><button class="nav-item" data-filter="notes"><span data-icon="notebook"></span>Notes & ideas</button><button class="nav-item" data-filter="playground"><span data-icon="code"></span>HTML playground</button><button class="nav-item" data-filter="notion"><span data-icon="notebook"></span>Notion pages</button><button class="nav-item" data-filter="uploads"><span data-icon="upload"></span>Local uploads</button></nav><div class="sidebar-bottom"><div class="sidebar-message"><span data-icon="sparkles"></span><p>A little more clarity.<br>A little less tab chaos.</p></div><button id="lock-button" class="profile"><span class="avatar">JP</span><span><strong>Jenil Padshala</strong><small>Make yourself at home</small></span><span data-icon="lock"></span></button></div></aside>
+  <main class="workspace"><header class="topbar"><span class="breadcrumb">My workspace <span>/</span> <strong id="breadcrumb-current">All files</strong></span><button id="mobile-lock" class="icon-button" aria-label="Lock vault" data-icon="lock"></button><button class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="theme-symbol"></span><span class="theme-label">Dark mode</span></button></header><div class="workspace-content"><section class="welcome-banner"><div><span class="eyebrow">YOUR MIND, A LITTLE MORE ORGANIZED</span><h1>Welcome back, Jenil<span>.</span></h1><p>Pick up a thought. Follow a roadmap. Make something good.</p><div class="welcome-tags"><span><i></i>All your ideas, in one place</span><span>Yours to explore</span></div></div><div class="banner-art" aria-hidden="true"><div class="banner-page"><span>IDEAS BECOME</span><strong>what’s<br>next.</strong><i></i><i></i></div><span class="banner-asterisk">✳</span></div></section>
+  <section class="library" aria-labelledby="library-title"><div class="library-heading"><div><h2 id="library-title">Your library <span id="file-count">0</span></h2><p id="library-description">A home for roadmaps, notes, and little experiments.</p></div><div class="library-actions"><button id="add-notion" class="button secondary"><span data-icon="notebook"></span>Add Notion page</button><button id="add-files" class="button primary"><span data-icon="plus"></span>Add files</button></div></div><div class="toolbar"><div class="search-wrap"><span data-icon="search"></span><input id="search" type="search" placeholder="Find something in your vault…" aria-label="Search files"><kbd>/</kbd></div><div class="type-filters" aria-label="File type"><button class="active" data-type="all" aria-pressed="true">All types</button><button data-type="md" aria-pressed="false">Markdown</button><button data-type="html" aria-pressed="false">HTML</button><button data-type="pdf" aria-pressed="false">PDF</button></div><select id="sort" aria-label="Sort files"><option value="default">By collection</option><option value="az">Name: A–Z</option><option value="za">Name: Z–A</option></select></div><div id="file-grid" class="file-grid"></div><div id="empty-state" class="empty-state" hidden><span data-icon="search"></span><h3>Nothing here just yet.</h3><p>Try another search or add something worth keeping.</p><button class="button secondary" id="reset-filters">Show all files</button></div></section><footer class="workspace-footer"><span>Made for your curious mind.</span><span><span data-icon="folder"></span><span id="library-total">0 files</span><span class="footer-dot">·</span>Always a work in progress</span></footer></div></main>
+</div>
+<dialog id="upload-dialog" class="upload-dialog"><div class="dialog-heading"><div><span class="eyebrow muted">MAKE ROOM FOR AN IDEA</span><h2>Add to your vault</h2></div><button id="close-upload" class="icon-button" aria-label="Close upload" data-icon="close"></button></div><p>Add a Markdown note, an HTML page, or a PDF. Each opens in its own reading tab.</p><label class="drop-zone" id="drop-zone"><span data-icon="upload"></span><strong>Choose files or drop them here</strong><span>Markdown, HTML, or PDF · Up to 25 MB each</span><input id="file-input" type="file" accept=".md,.html,.htm,.pdf" multiple></label><div class="upload-info"><span data-icon="info"></span><p><strong>These uploads stay in this browser.</strong> To access a file from any device, add it to your project’s <code>content/</code> folder and redeploy to Vercel.</p></div><p id="upload-status" role="status"></p></dialog>
+<dialog id="notion-dialog" class="upload-dialog" aria-labelledby="notion-dialog-title">
+ <div class="dialog-heading"><div><span class="eyebrow muted">KEEP A GOOD PAGE CLOSE</span><h2 id="notion-dialog-title">Add Notion page</h2></div><button id="close-notion" type="button" class="icon-button" aria-label="Close Notion form" data-icon="close"></button></div>
+ <p>Save a link to a published Notion page. It will open directly in a new tab.</p>
+ <form id="notion-form" class="notion-form">
+  <label for="notion-title">Page title</label><input id="notion-title" name="title" placeholder="My learning roadmap" maxlength="120" required />
+  <label for="notion-url">Published page link</label><input id="notion-url" name="url" type="url" placeholder="https://your-space.notion.site/your-page" required aria-describedby="notion-error" />
+  <p id="notion-error" class="form-error" role="alert"></p>
+  <p class="notion-storage-note">Saved in this browser, just like local uploads. No Notion connection is needed.</p>
+  <button id="save-notion" class="button primary" type="submit">Save page</button>
+ </form>
+</dialog>
+<dialog id="delete-dialog" class="upload-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+ <div class="dialog-heading"><h2 id="delete-title">Remove from collection?</h2><button id="close-delete" type="button" class="icon-button" aria-label="Close removal confirmation" data-icon="close"></button></div>
+ <p id="delete-description"></p><p id="delete-error" class="form-error" role="alert"></p>
+ <div class="delete-actions"><button id="cancel-delete" type="button" class="button secondary" autofocus>Cancel</button><button id="confirm-delete" type="button" class="button primary">Remove</button></div>
+</dialog>
+<div id="toast" class="toast" role="status" hidden><span id="toast-message"></span><button id="undo-delete" type="button" hidden>Undo</button></div>
+<noscript><div class="noscript">Enable JavaScript to open your vault.</div></noscript>
+</body></html>

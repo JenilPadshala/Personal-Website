@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import ThemeInit from '../components/ThemeInit.astro';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex" /><title>Document — The Vault</title>
+<link rel="icon" href="/favicon.svg" /><ThemeInit />
+<script src="../scripts/viewer.js"></script>
+</head>
+<body class="document-page">
+<header class="document-header">
+ <a href="/" class="viewer-home" aria-label="Back to the vault">j<span>.</span></a>
+ <div class="document-title"><h1 id="document-title">Opening your document…</h1><p id="document-meta">THE VAULT / READER</p></div>
+ <div class="document-actions"><button class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="theme-symbol"></span><span class="theme-label">Dark mode</span></button><button id="viewer-download" class="button primary" disabled>Download</button></div>
+</header>
+<div id="document-status" class="document-status" role="status">Loading your document…</div>
+<main id="document-content" hidden>
+ <section id="html-view" class="html-view" hidden><iframe id="html-frame" title="HTML document" sandbox="allow-scripts allow-forms allow-popups allow-downloads"></iframe></section>
+ <div id="markdown-view" class="markdown-layout" hidden><aside class="document-toc"><a href="/" class="back-library">Back to library</a><h2>ON THIS PAGE</h2><nav id="toc-links" aria-label="Document contents"></nav><span class="reading-note">A little space to focus.</span></aside><article id="markdown-content" class="markdown"></article></div>
+ <section id="pdf-view" class="pdf-view" aria-label="PDF viewer" hidden>
+  <div class="pdf-toolbar"><div class="pdf-paging"><button id="previous-page" aria-label="Previous page">‹</button><label for="page-number">Page</label><input id="page-number" type="number" min="1" value="1" aria-label="Page number" /><span id="page-count">of 1</span><button id="next-page" aria-label="Next page">›</button></div><div class="pdf-zoom"><button id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-level">100%</span><button id="zoom-in" aria-label="Zoom in">+</button><button id="fit-page">Fit width</button></div></div>
+  <div id="pdf-scroll" class="pdf-scroll"><div id="pdf-sheet" class="pdf-sheet"><canvas id="pdf-canvas" aria-label="PDF page"></canvas><div id="pdf-text" class="textLayer"></div></div></div>
+  <p id="pdf-message" class="pdf-message" role="status"></p>
+ </section>
+</main>
+<noscript><p class="document-status">Enable JavaScript to read this document, or return to the library.</p></noscript>
+</body>
+</html>

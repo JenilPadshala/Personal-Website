@@ -7,9 +7,10 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
+  devToolbar: { enabled: false },
   site: "https://jenilpadshala.com",
   output: "static",
-  integrations: [mdx(), icon(), sitemap()],
+  integrations: [mdx(), icon(), sitemap({ filter: page => !new URL(page).pathname.startsWith("/view") })],
   vite: {
     plugins: [tailwindcss()],
   },
